@@ -72,8 +72,8 @@ impl BlazeBooruAuth {
 impl Keys {
     fn new(secret: &[u8]) -> Self {
         Self {
-            encoding: EncodingKey::from_secret(secret),
-            decoding: DecodingKey::from_secret(secret),
+            encoding: EncodingKey::from_secret(secret).expect("Secret must not be empty"),
+            decoding: DecodingKey::from_secret(secret).expect("Secret must not be empty"),
         }
     }
 }

@@ -1,8 +1,5 @@
 use anyhow::anyhow;
-use argon2::{
-    Argon2, PasswordHasher,
-    password_hash::{SaltString, rand_core::OsRng},
-};
+use argon2::{Argon2, PasswordHasher};
 use once_cell::sync::Lazy;
 use regex::Regex;
 
@@ -27,9 +24,8 @@ impl BlazeBooruCore {
         }
 
         let argon2 = Argon2::default();
-        let salt = SaltString::generate(&mut OsRng);
         let password_hash = argon2
-            .hash_password(user.password.as_bytes(), &salt)
+            .hash_password(user.password.as_bytes())
             .map_err(|err| anyhow!("{err}"))?;
 
         let user = dbm::NewUser {
