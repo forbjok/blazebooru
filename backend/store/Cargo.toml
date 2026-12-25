@@ -9,11 +9,11 @@ edition = "2024"
 blazebooru_common = { path = "../common" }
 blazebooru_models = { path = "../models" }
 anyhow = { workspace = true }
-chrono = { workspace = true }
 serde = { workspace = true }
 serde_derive = { workspace = true }
-sqlx = { workspace = true, features = ["chrono", "ipnetwork", "postgres", "runtime-tokio", "uuid"] }
+sqlx = { workspace = true, features = ["ipnetwork", "postgres", "runtime-tokio", "time", "uuid"] }
 thiserror = { workspace = true }
+time = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
 uuid = { workspace = true }

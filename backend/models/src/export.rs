@@ -1,9 +1,10 @@
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 
 #[derive(Debug, Deserialize, Serialize)]
 pub struct Post {
-    pub created_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
     pub user_name: String,
     pub title: Option<String>,
     pub description: Option<String>,

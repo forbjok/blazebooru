@@ -1,7 +1,7 @@
-use chrono::{Duration, Utc};
 use jsonwebtoken::{DecodingKey, EncodingKey, Header, Validation, errors::ErrorKind};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use thiserror::Error;
+use time::{Duration, OffsetDateTime};
 
 pub struct BlazeBooruAuth {
     keys: Keys,
@@ -81,7 +81,7 @@ impl Keys {
 impl<C> JwtClaims<C> {
     pub fn short(claims: C) -> Self {
         Self {
-            exp: (Utc::now() + Duration::hours(1)).timestamp() as usize,
+            exp: (OffsetDateTime::now_utc() + Duration::hours(1)).unix_timestamp() as usize,
             claims,
         }
     }

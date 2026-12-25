@@ -1,10 +1,11 @@
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 
 #[derive(Debug, Deserialize, Serialize)]
 pub struct Post {
     pub id: i32,
-    pub created_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
     pub user_id: i32,
     pub user_name: String,
     pub title: Option<String>,
@@ -54,8 +55,10 @@ pub struct UpdateTag {
 #[derive(Debug, Serialize)]
 pub struct Comment {
     pub id: i32,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
+    #[serde(with = "time::serde::rfc3339")]
+    pub updated_at: OffsetDateTime,
     pub user_id: Option<i32>,
     pub user_name: Option<String>,
     pub comment: String,
@@ -69,7 +72,8 @@ pub struct NewPostComment {
 #[derive(Debug, Serialize)]
 pub struct User {
     pub id: i32,
-    pub created_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
     pub name: String,
     pub rank: i16,
 }

@@ -1,6 +1,6 @@
 use std::{borrow::Cow, path::PathBuf};
 
-use chrono::{DateTime, Utc};
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::view as vm;
@@ -17,8 +17,8 @@ pub struct HashedFile {
 #[derive(Debug)]
 pub struct User {
     pub id: i32,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    pub created_at: OffsetDateTime,
+    pub updated_at: OffsetDateTime,
     pub name: String,
 }
 

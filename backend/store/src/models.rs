@@ -1,11 +1,11 @@
-use chrono::{DateTime, Utc};
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 #[derive(Debug, sqlx::FromRow)]
 pub struct User {
     pub id: i32,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    pub created_at: OffsetDateTime,
+    pub updated_at: OffsetDateTime,
     pub name: String,
     pub password_hash: String,
     pub rank: i16,
@@ -14,8 +14,8 @@ pub struct User {
 #[derive(Debug, sqlx::FromRow)]
 pub struct Post {
     pub id: i32,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    pub created_at: OffsetDateTime,
+    pub updated_at: OffsetDateTime,
     pub user_id: i32,
     pub title: Option<String>,
     pub description: Option<String>,
@@ -34,7 +34,7 @@ pub struct Post {
 #[derive(Debug, sqlx::FromRow)]
 pub struct ViewPost {
     pub id: Option<i32>,
-    pub created_at: Option<DateTime<Utc>>,
+    pub created_at: Option<OffsetDateTime>,
     pub user_id: Option<i32>,
     pub user_name: Option<String>,
     pub title: Option<String>,
@@ -53,8 +53,8 @@ pub struct ViewPost {
 #[derive(Debug, sqlx::FromRow)]
 pub struct PostComment {
     pub id: i32,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    pub created_at: OffsetDateTime,
+    pub updated_at: OffsetDateTime,
     pub user_id: Option<i32>,
     pub user_name: Option<String>,
     pub post_id: i32,
