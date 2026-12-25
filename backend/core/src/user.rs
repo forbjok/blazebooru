@@ -1,6 +1,7 @@
+use std::sync::LazyLock;
+
 use anyhow::anyhow;
 use argon2::{Argon2, PasswordHasher};
-use once_cell::sync::Lazy;
 use regex::Regex;
 
 use blazebooru_models::local as lm;
@@ -9,7 +10,7 @@ use blazebooru_store::models as dbm;
 
 use super::BlazeBooruCore;
 
-static RE_VALID_USERNAME: Lazy<Regex> = Lazy::new(|| Regex::new(r"^[\d\w_]+$").unwrap());
+static RE_VALID_USERNAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[\d\w_]+$").unwrap());
 
 impl BlazeBooruCore {
     pub async fn create_user(&self, user: lm::NewUser<'_>) -> Result<i32, anyhow::Error> {

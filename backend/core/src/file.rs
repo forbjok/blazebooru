@@ -2,13 +2,13 @@ use std::{
     borrow::Cow,
     io::Read,
     path::{Path, PathBuf},
+    sync::LazyLock,
 };
 
 use anyhow::Context;
 use blazebooru_common::util::hash::hash_blake3_to_file_from_file;
 use bytes::Bytes;
 use futures_core::Stream;
-use once_cell::sync::Lazy;
 
 use blazebooru_common::util;
 use blazebooru_models::local::HashedFile;
@@ -33,8 +33,8 @@ pub enum FileKind {
     Video,
 }
 
-static RE_IS_ANIMATED_WEBP: Lazy<regex::bytes::Regex> =
-    Lazy::new(|| regex::bytes::Regex::new(r"^(?s-u:RIFF.{4}WEBPVP8X.{14}ANIM)").unwrap());
+static RE_IS_ANIMATED_WEBP: LazyLock<regex::bytes::Regex> =
+    LazyLock::new(|| regex::bytes::Regex::new(r"^(?s-u:RIFF.{4}WEBPVP8X.{14}ANIM)").unwrap());
 
 impl BlazeBooruCore {
     pub async fn hash_file_to_temp_file(&self, path: &Path) -> Result<HashedFile, anyhow::Error> {
